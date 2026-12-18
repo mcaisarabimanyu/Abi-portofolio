@@ -1,0 +1,1123 @@
+.page {
+  --cream: #fff0d2;
+  --paper: #ffe4b0;
+  --red: #ef4d3d;
+  --yellow: #ffc928;
+  --blue: #4c9fd1;
+  --green: #6d9c59;
+  --ink: #211c1b;
+  --shadow: 6px 7px 0 var(--ink);
+
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Nunito', sans-serif;
+  overflow-x: clip;
+}
+
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+:where(.page) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.page) button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.wrap {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+
+/* NAVIGASI */
+
+:where(.page) header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,240,210,.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 3px solid var(--ink);
+}
+
+.nav {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: .9;
+  transform: rotate(-3deg);
+  color: var(--yellow);
+  text-shadow:
+    2px 2px 0 var(--ink),
+    -1px -1px 0 var(--ink),
+    1px -1px 0 var(--ink),
+    -1px 1px 0 var(--ink),
+    3px 4px 0 var(--ink);
+}
+
+.links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.links a {
+  font-weight: 900;
+  padding: 9px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff4dc;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: .2s;
+}
+
+.links a:hover,
+.links a.active {
+  background: var(--red);
+  color: white;
+  transform: translateY(-3px) rotate(-2deg);
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+.menu {
+  display: none;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--yellow);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 8px 12px;
+  font-weight: 900;
+}
+
+/* HALAMAN UTAMA */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--blue);
+  border-bottom: 4px solid var(--ink);
+  min-height: 690px;
+  display: flex;
+  align-items: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 25%,#fff6d4 0 4%,transparent 4.5%),
+    radial-gradient(circle at 88% 18%,#fff6d4 0 2%,transparent 2.5%),
+    linear-gradient(180deg,#4c9fd1 0%,#83c9e8 72%,#b5d38a 72%,#80aa64 100%);
+}
+
+.sun {
+  position: absolute;
+  right: 9%;
+  top: 12%;
+  width: 95px;
+  height: 95px;
+  background: var(--yellow);
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  animation: bob 4s ease-in-out infinite;
+}
+
+.cloud {
+  position: absolute;
+  width: 130px;
+  height: 42px;
+  background: #fff0d2;
+  border: 3px solid var(--ink);
+  border-radius: 40px;
+  animation: drift 18s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  background: inherit;
+  border: 3px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+}
+
+.cloud::before {
+  width: 46px;
+  height: 35px;
+  left: 18px;
+}
+
+.cloud::after {
+  width: 57px;
+  height: 47px;
+  left: 48px;
+}
+
+.cloud.one {
+  top: 18%;
+  left: -150px;
+}
+
+.cloud.two {
+  top: 36%;
+  right: -140px;
+  animation-delay: -9s;
+  transform: scale(.75);
+}
+
+.heroGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 65px 0 95px;
+}
+
+.kicker {
+  display: inline-block;
+  background: var(--yellow);
+  padding: 7px 15px;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 1000;
+  transform: rotate(-2deg);
+  margin-bottom: 18px;
+}
+
+:where(.page) h1,
+:where(.page) h2,
+:where(.page) h3,
+:where(.page) p {
+  margin-top: 0;
+}
+
+:where(.page) h1,
+:where(.page) h2,
+.comicTitle {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+}
+
+:where(.page) h1 {
+  font-size: clamp(3.4rem,7.7vw,6.7rem);
+  line-height: .82;
+  letter-spacing: -3px;
+  margin-bottom: 22px;
+  text-transform: uppercase;
+  color: var(--yellow);
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow:
+    4px 5px 0 var(--ink),
+    7px 8px 0 rgba(33,28,27,.2);
+  animation: pop .8s both;
+}
+
+.hero h1 span {
+  display: block;
+  color: #fff5dc;
+  font-size: .48em;
+  letter-spacing: 0;
+  -webkit-text-stroke: 1px var(--ink);
+  text-shadow: 3px 3px 0 var(--ink);
+  margin-bottom: 12px;
+}
+
+.heroCopy {
+  font-size: 1.15rem;
+  font-weight: 800;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 19px;
+  border: 3px solid var(--ink);
+  border-radius: 13px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 1000;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform .16s, box-shadow .16s;
+  position: relative;
+}
+
+.btn:hover {
+  transform: translate(2px,2px) rotate(-1deg);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn:active {
+  transform: scale(.92,.86);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn.alt {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+/* FOTO PROFIL */
+
+.photoStage {
+  position: relative;
+  min-height: 440px;
+  display: grid;
+  place-items: center;
+}
+
+.mascot {
+  position: absolute;
+  left: 0;
+  bottom: 5px;
+  font-size: clamp(6rem,14vw,11rem);
+  filter: drop-shadow(5px 6px 0 var(--ink));
+  animation: bob 3s ease-in-out infinite;
+  z-index: 2;
+  transform-origin: bottom center;
+}
+
+.photoCard {
+  position: relative;
+  z-index: 3;
+  width: min(330px,76%);
+  padding: 13px 13px 52px;
+  background: #fff8e9;
+  border: 4px solid var(--ink);
+  box-shadow: 9px 10px 0 var(--ink);
+  transform: rotate(5deg);
+  animation: photoIn .9s .2s both;
+}
+
+.photoCard img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+  background: #d6e6e7;
+}
+
+.photoCard .caption {
+  position: absolute;
+  bottom: 11px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.sticker {
+  position: absolute;
+  z-index: 4;
+  font-size: 2.5rem;
+  filter: drop-shadow(2px 3px 0 var(--ink));
+  animation: wobble 3s ease-in-out infinite;
+}
+
+.sticker.s1 {
+  right: 2%;
+  top: 9%;
+}
+
+.sticker.s2 {
+  left: 14%;
+  top: 10%;
+  animation-delay: -1s;
+}
+
+.sticker.s3 {
+  right: 10%;
+  bottom: 5%;
+  animation-delay: -2s;
+}
+
+.sign {
+  position: absolute;
+  bottom: 24px;
+  left: 4%;
+  z-index: 3;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  padding: 10px 15px;
+  font-weight: 1000;
+  transform: rotate(-5deg);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* PENGATURAN BAGIAN */
+
+:where(.page) section {
+  padding: 92px 0;
+  position: relative;
+}
+
+.sectionHead {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.eyebrow {
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 1000;
+  color: var(--red);
+}
+
+:where(.page) h2 {
+  font-size: clamp(2.5rem,5vw,4.3rem);
+  line-height: 1;
+  margin: 8px 0 12px;
+  text-shadow: 2px 3px 0 #f4c7a2;
+}
+
+.sectionHead p {
+  font-weight: 700;
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* TENTANG SAYA */
+
+.about {
+  background: #fff5df;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.aboutArt {
+  min-height: 330px;
+  display: grid;
+  place-items: center;
+  background: #b6d7a3;
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow);
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.aboutArt::before {
+  content: "";
+  position: absolute;
+  inset: auto -10% -45px;
+  height: 150px;
+  background: #76a65e;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+}
+
+.aboutEmoji {
+  font-size: 8rem;
+  z-index: 1;
+  animation: bob 3s infinite;
+}
+
+.aboutSticker {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: var(--yellow);
+  padding: 9px 12px;
+  border: 3px solid var(--ink);
+  font-weight: 1000;
+  transform: rotate(8deg);
+  z-index: 2;
+}
+
+.paper {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  border-radius: 15px;
+  position: relative;
+}
+
+.paper h3 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.paper p {
+  line-height: 1.8;
+  font-weight: 700;
+}
+
+.pills {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 7px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 30px;
+  background: #fff8e9;
+  font-weight: 900;
+  font-size: .9rem;
+}
+
+/* GALERI PROYEK */
+
+.projects {
+  background: #f7d99e;
+}
+
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 25px;
+}
+
+.project {
+  background: #fff5df;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform .25s;
+  position: relative;
+}
+
+.project:hover {
+  transform: translateY(-9px) rotate(-1deg);
+}
+
+.projectArt {
+  height: 190px;
+  border-bottom: 3px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 5.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.projectArt::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 3px dashed rgba(33,28,27,.35);
+  border-radius: 50%;
+  animation: spin 25s linear infinite;
+}
+
+.project:nth-child(1) .projectArt {
+  background: #9fc68c;
+}
+
+.project:nth-child(2) .projectArt {
+  background: #f3a99a;
+}
+
+.project:nth-child(3) .projectArt {
+  background: #f5cc64;
+}
+
+.projectBody {
+  padding: 22px;
+}
+
+.projectNumber {
+  font-size: .75rem;
+  font-weight: 1000;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+.project h3 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.6rem;
+  margin: 7px 0;
+}
+
+.project p {
+  line-height: 1.6;
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+.projectMeta {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0;
+  padding: 12px 0;
+  border-top: 2px dashed rgba(33,28,27,.25);
+  border-bottom: 2px dashed rgba(33,28,27,.25);
+  font-size: .82rem;
+  line-height: 1.35;
+}
+
+.projectMeta strong {
+  display: block;
+  color: var(--red);
+  font-size: .72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.project .btn {
+  font-size: .85rem;
+  padding: 9px 13px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.projectActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.projectActions .btn {
+  width: fit-content;
+}
+
+.contactLinks {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.contactLinks a {
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: #fff7e7;
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: .85rem;
+  font-weight: 1000;
+}
+
+.contactLinks a:hover {
+  transform: translateY(-2px);
+}
+
+/* KEAHLIAN */
+
+.skills {
+  background: #8ec5df;
+}
+
+.skillLayout {
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.playerCard {
+  background: var(--yellow);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow);
+  padding: 25px;
+  border-radius: 15px;
+  transform: rotate(-2deg);
+}
+
+.playerFace {
+  font-size: 6rem;
+  text-align: center;
+  display: block;
+  filter: drop-shadow(3px 3px 0 var(--ink));
+}
+
+.playerCard h3 {
+  text-align: center;
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.7rem;
+  margin: 0;
+}
+
+.playerCard p {
+  text-align: center;
+  font-weight: 900;
+}
+
+.skillList {
+  background: #fff5df;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow);
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.skill {
+  margin-bottom: 22px;
+}
+
+.skill:last-child {
+  margin-bottom: 0;
+}
+
+.skillLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 1000;
+  margin-bottom: 8px;
+}
+
+.bar {
+  height: 20px;
+  background: #e2d4b9;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0;
+  background: var(--red);
+  border-right: 3px solid var(--ink);
+  transition: width 1.2s cubic-bezier(.2,1.4,.4,1);
+}
+
+/* PERJALANAN */
+
+.journey {
+  background: #fff5df;
+}
+
+.timeline {
+  max-width: 850px;
+  margin: auto;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 27px;
+  top: 15px;
+  bottom: 15px;
+  width: 5px;
+  border-left: 4px dashed var(--ink);
+}
+
+.chapter {
+  position: relative;
+  padding: 0 0 30px 80px;
+}
+
+.chapter:last-child {
+  padding-bottom: 0;
+}
+
+.chapterDot {
+  position: absolute;
+  left: 8px;
+  top: 5px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  z-index: 1;
+}
+
+.chapterCard {
+  background: #fff0d2;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 5px 0 var(--ink);
+  padding: 20px 24px;
+  border-radius: 14px;
+}
+
+.chapterCard h3 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.45rem;
+  margin: 0 0 5px;
+}
+
+.chapterCard p {
+  font-weight: 700;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* KONTAK */
+
+.contact {
+  background: var(--red);
+  text-align: center;
+  color: #fff7e7;
+  overflow: hidden;
+}
+
+.contact .sectionHead p {
+  color: #fff7e7;
+}
+
+.mailbox {
+  font-size: 6rem;
+  display: block;
+  filter: drop-shadow(4px 5px 0 var(--ink));
+  animation: bob 3s infinite;
+}
+
+.contact .btn {
+  background: var(--yellow);
+  color: var(--ink);
+  margin: 8px;
+}
+
+/* BAGIAN BAWAH */
+
+:where(.page) footer {
+  background: var(--ink);
+  color: #fff0d2;
+  text-align: center;
+  padding: 22px;
+  font-weight: 800;
+}
+
+:where(.page) footer span {
+  color: var(--yellow);
+}
+
+/* ANIMASI MUNCUL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(.98);
+  transition:
+    opacity .7s ease,
+    transform .7s cubic-bezier(.2,1.2,.4,1);
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* PESAN KECIL */
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translate(-50%,120px);
+  background: var(--yellow);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 1000;
+  z-index: 50;
+  transition: transform .35s;
+}
+
+.toast.show {
+  transform: translate(-50%,0);
+}
+
+/* GERAKAN KARTUN */
+
+@keyframes bob {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: calc(100vw + 300px) 0;
+  }
+}
+
+@keyframes wobble {
+  0%,100% {
+    transform: rotate(-8deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(9deg) scale(1.08);
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(.5) rotate(-8deg);
+  }
+
+  75% {
+    opacity: 1;
+    transform: scale(1.08) rotate(2deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes photoIn {
+  from {
+    opacity: 0;
+    transform: translateY(45px) rotate(14deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(5deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* TAMPILAN TABLET */
+
+@media(max-width:850px) {
+  .links {
+    gap: 5px;
+  }
+
+  .links a {
+    padding: 8px 10px;
+    font-size: .88rem;
+  }
+
+  .heroGrid {
+    gap: 10px;
+  }
+
+  .projectGrid {
+    gap: 16px;
+  }
+
+  .projectBody {
+    padding: 16px;
+  }
+
+  .aboutGrid {
+    gap: 30px;
+  }
+}
+
+/* TAMPILAN HP */
+
+@media(max-width:680px) {
+  .nav {
+    min-height: 68px;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 4%;
+    right: 4%;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    flex-direction: column;
+  }
+
+  .links.open {
+    display: flex;
+  }
+
+  .links a {
+    text-align: center;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .heroGrid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 58px 0 95px;
+    gap: 12px;
+  }
+
+  .heroCopy {
+    margin-inline: auto;
+    font-size: 1rem;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+
+  .photoStage {
+    min-height: 350px;
+  }
+
+  .photoCard {
+    width: 245px;
+    padding: 10px 10px 43px;
+  }
+
+  .photoCard img {
+    height: 220px;
+  }
+
+  .mascot {
+    font-size: 6.2rem;
+    left: 2%;
+    bottom: 12px;
+  }
+
+  .sign {
+    font-size: .85rem;
+    bottom: 15px;
+  }
+
+  .sun {
+    width: 65px;
+    height: 65px;
+    right: 8%;
+    top: 4%;
+  }
+
+  :where(.page) section {
+    padding: 68px 0;
+  }
+
+  .aboutGrid,
+  .skillLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .aboutArt {
+    min-height: 250px;
+  }
+
+  .aboutEmoji {
+    font-size: 6rem;
+  }
+
+  .projectGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .projectArt {
+    height: 175px;
+  }
+
+  .playerCard {
+    max-width: 340px;
+    margin: auto;
+    width: 100%;
+  }
+
+  .skillList {
+    padding: 20px;
+  }
+
+  .chapter {
+    padding-left: 65px;
+  }
+
+  .chapterCard {
+    padding: 17px;
+  }
+
+  .timeline::before {
+    left: 20px;
+  }
+
+  .chapterDot {
+    left: 1px;
+    width: 40px;
+    height: 40px;
+  }
+
+  :where(.page) h1 {
+    font-size: clamp(3.4rem,17vw,5.5rem);
+  }
+}
+
+/* PENGURANGAN ANIMASI */
+
+@media(prefers-reduced-motion:reduce) {
+  :where(.page) *,
+  :where(.page) *::before,
+  :where(.page) *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
